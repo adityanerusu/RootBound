@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rootbound | Help Reforest Our Planet</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background-image: url('https://images.unsplash.com/photo-1448375240586-882707db888b?q=80&w=2070&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .transition-all {
+            transition: all 0.3s ease-in-out;
+        }
+        .tree-container svg {
+            width: 100%;
+            height: auto;
+            max-height: 300px;
+        }
+        /* SVG Animation Styles */
+        #trunk, #leaves {
+            transform-origin: bottom center;
+            transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.5s;
+        }
+        .sapling #trunk { transform: scaleY(0.2); }
+        .sapling #leaves { transform: scale(0.1); opacity: 0; }
+
+        .small-tree #trunk { transform: scaleY(0.5); }
+        .small-tree #leaves { transform: scale(0.4) translateY(-50px); opacity: 1; }
+
+        .medium-tree #trunk { transform: scaleY(0.8); }
+        .medium-tree #leaves { transform: scale(0.7) translateY(-20px); opacity: 1; }
+
+        .large-tree #trunk { transform: scaleY(1); }
+        .large-tree #leaves { transform: scale(1) translateY(0); opacity: 1; }
+        
+        /* Hide scrollbar for main content when modal is open */
+        .modal-open {
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div id="main-content">
+        <!-- Header -->
+        <header class="bg-white shadow-sm sticky top-0 z-40">
+            <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+                <a href="#" class="text-2xl font-bold text-green-800">Rootbound</a>
+                <div class="hidden md:flex space-x-6 items-center">
+                    <a href="#about" class="text-gray-600 hover:text-green-700">About Us</a>
+                    <a href="#impact" class="text-gray-600 hover:text-green-700">Our Impact</a>
+                    <a href="#projects" class="text-gray-600 hover:text-green-700">Projects</a>
+                    <a href="#donate" class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-all">Donate Now</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden text-gray-600">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                    </svg>
+                </button>
+            </nav>
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+                <a href="#about" class="block py-2 text-gray-600 hover:text-green-700">About Us</a>
+                <a href="#impact" class="block py-2 text-gray-600 hover:text-green-700">Our Impact</a>
+                <a href="#projects" class="block py-2 text-gray-600 hover:text-green-700">Projects</a>
+                <a href="#donate" class="block mt-2 bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition-all text-center">Donate Now</a>
+            </div>
+        </header>
+
+        <main>
+            <!-- Hero Section -->
+            <section class="hero-bg text-white">
+                <div class="bg-black bg-opacity-50 min-h-[60vh] flex items-center">
+                    <div class="container mx-auto px-6 text-center">
+                        <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-4">Plant a Seed of Hope.</h1>
+                        <p class="text-lg md:text-xl mb-8 max-w-3xl mx-auto">Join Rootbound in our mission to reforest critical ecosystems around the globe. Your contribution makes a tangible difference.</p>
+                        <a href="#donate" class="bg-white text-green-800 font-bold py-3 px-8 rounded-full text-lg hover:bg-gray-200 transition-all">Grow a Forest With Us</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- About Section -->
+            <section id="about" class="py-16 md:py-24 bg-white">
+                <div class="container mx-auto px-6 text-center">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-4">Who We Are</h2>
+                    <p class="max-w-3xl mx-auto text-gray-600">
+                        Rootbound was founded on a simple principle: collective action can heal our planet. We partner with local communities to plant native trees, restoring forests that are vital for biodiversity, clean air, fresh water, and a stable climate. We ensure that every tree planted contributes to a thriving ecosystem for generations to come.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Impact Section -->
+            <section id="impact" class="py-16 md:py-24 bg-green-50">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-bold text-gray-800">Our Collective Impact</h2>
+                        <p class="text-gray-600 mt-2">Thanks to supporters like you, we're making progress every day.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+                        <div class="bg-white p-8 rounded-lg shadow-md">
+                            <div id="total-trees-planted" class="text-5xl font-bold text-green-600 mb-2">0</div>
+                            <div class="text-lg text-gray-700">Trees Planted by You</div>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg shadow-md">
+                            <div class="text-5xl font-bold text-green-600 mb-2">31,000</div>
+                            <div class="text-lg text-gray-700">Acres Restored</div>
+                        </div>
+                        <div class="bg-white p-8 rounded-lg shadow-md">
+                            <div class="text-5xl font-bold text-green-600 mb-2">25+</div>
+                            <div class="text-lg text-gray-700">Countries Impacted</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Interactive Donation Section -->
+            <section id="donate" class="py-16 md:py-24 bg-white">
+                <div class="container mx-auto px-6">
+                    <div class="text-center mb-12">
+                        <h2 class="text-3xl font-bold text-gray-800">See Your Donation Grow</h2>
+                        <p class="text-gray-600 mt-2">Choose an amount and watch your impact come to life. (1 Rupee = 1 Tree)</p>
+                    </div>
+                    <div class="flex flex-col lg:flex-row items-center justify-center gap-12">
+                        <!-- Tree Animation -->
+                        <div class="w-full lg:w-1/3 tree-container">
+                            <svg id="tree-svg" class="sapling" viewBox="0 0 200 300" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M0 290 H 200 V 300 H 0 Z" fill="#A0522D" />
+                                <path id="trunk" d="M90 290 V 100 H 110 V 290 Z" fill="#8B4513"/>
+                                <g id="leaves">
+                                    <circle cx="100" cy="60" r="60" fill="#228B22"/>
+                                    <circle cx="60" cy="80" r="40" fill="#32CD32"/>
+                                    <circle cx="140" cy="80" r="40" fill="#32CD32"/>
+                                </g>
+                            </svg>
+                        </div>
+                        <!-- Donation Form -->
+                        <div class="w-full lg:w-1/2 max-w-md">
+                            <div class="bg-gray-50 p-8 rounded-lg shadow-lg">
+                                <h3 class="text-2xl font-semibold mb-6 text-center">Plant Your Trees</h3>
+                                <div class="grid grid-cols-2 gap-4 mb-6">
+                                    <button data-amount="10" data-state="sapling" class="donation-option bg-white p-4 rounded-lg border-2 border-gray-200 text-center hover:border-green-500 focus:border-green-600 focus:ring-2 focus:ring-green-300">
+                                        <span class="block text-xl font-bold">₹10</span>
+                                        <span class="block text-sm text-gray-500">10 Trees</span>
+                                    </button>
+                                    <button data-amount="25" data-state="small-tree" class="donation-option bg-white p-4 rounded-lg border-2 border-gray-200 text-center hover:border-green-500 focus:border-green-600 focus:ring-2 focus:ring-green-300">
+                                        <span class="block text-xl font-bold">₹25</span>
+                                        <span class="block text-sm text-gray-500">25 Trees</span>
+                                    </button>
+                                    <button data-amount="50" data-state="medium-tree" class="donation-option bg-white p-4 rounded-lg border-2 border-gray-200 text-center hover:border-green-500 focus:border-green-600 focus:ring-2 focus:ring-green-300">
+                                        <span class="block text-xl font-bold">₹50</span>
+                                        <span class="block text-sm text-gray-500">50 Trees</span>
+                                    </button>
+                                    <button data-amount="100" data-state="large-tree" class="donation-option bg-white p-4 rounded-lg border-2 border-gray-200 text-center hover:border-green-500 focus:border-green-600 focus:ring-2 focus:ring-green-300">
+                                        <span class="block text-xl font-bold">₹100</span>
+                                        <span class="block text-sm text-gray-500">100 Trees</span>
+                                    </button>
+                                </div>
+                                <div class="mb-4">
+                                    <label for="custom-amount" class="sr-only">Custom Amount</label>
+                                    <input type="number" id="custom-amount" placeholder="Or enter a custom amount (₹)" class="w-full px-4 py-3 rounded-lg border-2 border-gray-200 focus:outline-none focus:border-green-500">
+                                </div>
+                                <button id="donate-button" class="w-full bg-green-600 text-white font-bold py-3 px-6 rounded-lg text-lg hover:bg-green-700 transition-all">
+                                    Donate <span id="donation-amount-text">₹10</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-800 text-white">
+            <div class="container mx-auto px-6 py-12">
+                 <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div>
+                        <h3 class="text-xl font-bold mb-4">Rootbound</h3>
+                        <p class="text-gray-400">Restoring forests, one tree at a time.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold mb-4">Quick Links</h3>
+                        <ul>
+                            <li class="mb-2"><a href="#about" class="hover:text-green-400">About Us</a></li>
+                            <li class="mb-2"><a href="#impact" class="hover:text-green-400">Our Impact</a></li>
+                            <li class="mb-2"><a href="#donate" class="hover:text-green-400">Donate</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="font-semibold mb-4">Connect With Us</h3>
+                        <div class="flex space-x-4">
+                           <a href="#" class="text-gray-400 hover:text-white"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg></a>
+                           <a href="#" class="text-gray-400 hover:text-white"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.29 20.251c7.547 0 11.675-6.253 11.675-11.675 0-.178 0-.355-.012-.53A8.348 8.348 0 0022 5.92a8.19 8.19 0 01-2.357.646 4.118 4.118 0 001.804-2.27 8.224 8.224 0 01-2.605.996 4.107 4.107 0 00-6.993 3.743 11.65 11.65 0 01-8.457-4.287 4.106 4.106 0 001.27 5.477A4.072 4.072 0 012.8 9.71v.052a4.105 4.105 0 003.292 4.022 4.095 4.095 0 01-1.853.07 4.108 4.108 0 003.834 2.85A8.233 8.233 0 012 18.407a11.616 11.616 0 006.29 1.84" /></svg></a>
+                           <a href="#" class="text-gray-400 hover:text-white"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12.315 2c2.43 0 2.784.013 3.808.06 1.064.049 1.791.218 2.427.465a4.902 4.902 0 011.772 1.153 4.902 4.902 0 011.153 1.772c.247.636.416 1.363.465 2.427.048 1.024.06 1.378.06 3.808s-.012 2.784-.06 3.808c-.049 1.064-.218 1.791-.465 2.427a4.902 4.902 0 01-1.153 1.772 4.902 4.902 0 01-1.772 1.153c-.636.247-1.363.416-2.427.465-1.024.048-1.378.06-3.808.06s-2.784-.013-3.808-.06c-1.064-.049-1.791-.218-2.427-.465a4.902 4.902 0 01-1.772-1.153 4.902 4.902 0 01-1.153-1.772c-.247-.636-.416-1.363-.465-2.427-.048-1.024-.06-1.378-.06-3.808s.012-2.784.06-3.808c.049 1.064.218 1.791.465 2.427a4.902 4.902 0 011.153-1.772A4.902 4.902 0 016.345 2.525c.636-.247 1.363-.416 2.427-.465C9.793 2.013 10.147 2 12.315 2zm0 1.623c-2.403 0-2.748.01-3.728.058-1.002.047-1.547.21-1.944.372a3.282 3.282 0 00-1.18 1.18c-.162.397-.325.942-.372 1.944-.048.98-.058 1.325-.058 3.728s.01 2.748.058 3.728c.047 1.002.21 1.547.372 1.944a3.282 3.282 0 001.18 1.18c.397.162.942.325 1.944.372.98.048 1.325.058 3.728.058s2.748-.01 3.728-.058c1.002-.047 1.547-.21 1.944-.372a3.282 3.282 0 001.18-1.18c.162-.397.325-.942-.372-1.944.048-.98.058-1.325-.058-3.728s-.01-2.748-.058-3.728c-.047-1.002-.21-1.547-.372-1.944a3.282 3.282 0 00-1.18-1.18c-.397-.162-.942-.325-1.944-.372C15.063 3.633 14.718 3.623 12.315 3.623zM12 8.118a3.882 3.882 0 110 7.764 3.882 3.882 0 010-7.764zm0 1.623a2.259 2.259 0 100 4.518 2.259 2.259 0 000-4.518zm4.492-3.328a.962.962 0 111.924 0 .962.962 0 01-1.924 0z" clip-rule="evenodd" /></svg></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 border-t border-gray-700 pt-8 text-center text-gray-400">
+                    <p>&copy; 2024 Rootbound. All Rights Reserved.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Thank You Modal -->
+    <div id="thank-you-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden z-50">
+        <div class="bg-white p-8 rounded-lg shadow-2xl text-center max-w-sm mx-4">
+            <h2 class="text-2xl font-bold text-green-700 mb-4">Thank You!</h2>
+            <p class="text-gray-600 mb-6">Your generous donation will help us plant <span id="trees-donated" class="font-bold"></span> trees and restore vital ecosystems. You are making a real difference.</p>
+            <button id="close-modal" class="bg-green-600 text-white px-6 py-2 rounded-full hover:bg-green-700 transition-all">Close</button>
+        </div>
+    </div>
+
+    <!-- PhonePe Gateway Simulation Modal -->
+    <div id="phonepe-modal" class="fixed inset-0 bg-gray-100 flex-col items-center justify-center hidden z-50">
+        <div class="w-full max-w-md bg-white shadow-2xl rounded-lg overflow-hidden">
+            <div class="p-4 bg-purple-700 flex justify-between items-center text-white">
+                <img src="https://res.cloudinary.com/crunchbase-production/image/upload/c_lpad,h_256,w_256,f_auto,q_auto:eco,dpr_1/v1478790531/a0bsqucalyokvaxvc3ye.png" alt="PhonePe Logo" class="h-8">
+                <span class="text-lg font-semibold">Paying to Rootbound</span>
+            </div>
+            <div class="p-8 text-center">
+                <p class="text-gray-600 text-lg mb-2">You are paying</p>
+                <p id="phonepe-amount" class="text-5xl font-bold text-gray-800 mb-8">₹10</p>
+                <div class="space-y-4">
+                     <button id="phonepe-pay-button" class="w-full bg-purple-600 text-white font-bold py-4 px-6 rounded-lg text-lg hover:bg-purple-700 transition-all">
+                        Pay Now
+                    </button>
+                    <button id="phonepe-cancel-button" class="w-full bg-gray-200 text-gray-700 font-bold py-3 px-6 rounded-lg text-lg hover:bg-gray-300 transition-all">
+                        Cancel Payment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainContent = document.getElementById('main-content');
+            const body = document.body;
+
+            // --- Mobile Menu ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // --- Live Tree Counter ---
+            const totalTreesPlantedEl = document.getElementById('total-trees-planted');
+            function initializeTreeCounter() {
+                // Get count from localStorage or default to 0
+                const savedTrees = parseInt(localStorage.getItem('rootboundTotalTrees') || '0');
+                totalTreesPlantedEl.textContent = savedTrees.toLocaleString('en-IN');
+            }
+
+            function updateTotalTrees(newTrees) {
+                let currentTrees = parseInt(localStorage.getItem('rootboundTotalTrees') || '0');
+                currentTrees += newTrees;
+                localStorage.setItem('rootboundTotalTrees', currentTrees);
+                totalTreesPlantedEl.textContent = currentTrees.toLocaleString('en-IN');
+            }
+            
+            // Initialize counter on page load
+            initializeTreeCounter();
+
+            // --- Interactive Donation Logic ---
+            const donationOptions = document.querySelectorAll('.donation-option');
+            const customAmountInput = document.getElementById('custom-amount');
+            const donateButton = document.getElementById('donate-button');
+            const donationAmountText = document.getElementById('donation-amount-text');
+            const treeSvg = document.getElementById('tree-svg');
+            
+            let selectedAmount = 10;
+
+            function updateSelection(button) {
+                donationOptions.forEach(opt => opt.classList.remove('border-green-600', 'ring-2', 'ring-green-300'));
+                if (button) {
+                    button.classList.add('border-green-600', 'ring-2', 'ring-green-300');
+                    selectedAmount = parseInt(button.dataset.amount);
+                    customAmountInput.value = '';
+                    updateTreeState(button.dataset.state);
+                }
+                donationAmountText.textContent = `₹${selectedAmount}`;
+            }
+
+            function updateTreeState(state) {
+                treeSvg.className.baseVal = state;
+            }
+
+            donationOptions.forEach(button => {
+                button.addEventListener('click', () => updateSelection(button));
+            });
+
+            customAmountInput.addEventListener('input', () => {
+                donationOptions.forEach(opt => opt.classList.remove('border-green-600', 'ring-2', 'ring-green-300'));
+                const amount = parseInt(customAmountInput.value);
+                if (!isNaN(amount) && amount > 0) {
+                    selectedAmount = amount;
+                    if (amount >= 100) updateTreeState('large-tree');
+                    else if (amount >= 50) updateTreeState('medium-tree');
+                    else if (amount >= 25) updateTreeState('small-tree');
+                    else updateTreeState('sapling');
+                } else {
+                    selectedAmount = 0;
+                    updateTreeState('sapling');
+                }
+                donationAmountText.textContent = `₹${selectedAmount || 0}`;
+            });
+
+            // Set initial state
+            updateSelection(document.querySelector('.donation-option[data-amount="10"]'));
+
+            // --- Modal & Payment Gateway Logic ---
+            const thankYouModal = document.getElementById('thank-you-modal');
+            const closeModalButton = document.getElementById('close-modal');
+            const treesDonatedSpan = document.getElementById('trees-donated');
+
+            const phonepeModal = document.getElementById('phonepe-modal');
+            const phonepeAmount = document.getElementById('phonepe-amount');
+            const phonepePayButton = document.getElementById('phonepe-pay-button');
+            const phonepeCancelButton = document.getElementById('phonepe-cancel-button');
+
+            // 1. User clicks the main "Donate" button
+            donateButton.addEventListener('click', () => {
+                if (selectedAmount > 0) {
+                    phonepeAmount.textContent = `₹${selectedAmount}`;
+                    phonepeModal.classList.remove('hidden');
+                    phonepeModal.classList.add('flex');
+                    mainContent.classList.add('hidden');
+                    body.classList.add('modal-open');
+                } else {
+                    customAmountInput.classList.add('border-red-500');
+                    setTimeout(() => customAmountInput.classList.remove('border-red-500'), 2000);
+                }
+            });
+
+            // 2. User clicks "Pay Now" in the PhonePe simulation
+            phonepePayButton.addEventListener('click', () => {
+                // Update the tree counters
+                const treesToAdd = selectedAmount; // 1 Rupee = 1 Tree
+                updateTotalTrees(treesToAdd);
+                treesDonatedSpan.textContent = treesToAdd.toLocaleString('en-IN');
+                
+                // Hide PhonePe modal and show main content
+                phonepeModal.classList.add('hidden');
+                phonepeModal.classList.remove('flex');
+                mainContent.classList.remove('hidden');
+                
+                // Show the "Thank You" modal
+                thankYouModal.classList.remove('hidden');
+            });
+
+            // 3. User cancels the payment
+            phonepeCancelButton.addEventListener('click', () => {
+                phonepeModal.classList.add('hidden');
+                phonepeModal.classList.remove('flex');
+                mainContent.classList.remove('hidden');
+                body.classList.remove('modal-open');
+            });
+
+            // 4. User closes the final "Thank You" modal
+            function closeThankYouModal() {
+                thankYouModal.classList.add('hidden');
+                body.classList.remove('modal-open');
+            }
+
+            closeModalButton.addEventListener('click', closeThankYouModal);
+            thankYouModal.addEventListener('click', (e) => {
+                if (e.target === thankYouModal) {
+                    closeThankYouModal();
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
